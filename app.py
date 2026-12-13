@@ -60,21 +60,15 @@ sepal_width = st.number_input("Sepal Width (cm)", min_value=0.0)
 petal_length = st.number_input("Petal Length (cm)", min_value=0.0)
 petal_width = st.number_input("Petal Width (cm)", min_value=0.0)
 st.write("Enter flower measurements to predict the flower species.")
-if st.button("Predict Flower"):
-    input_data = [[sepal_length, sepal_width,
-                   petal_length, petal_width]]
-
-    prediction = model.predict(input_data)
 
 if st.button("Predict Flower"):
     input_data = [[sepal_length, sepal_width,
                    petal_length, petal_width]]
-
+    
     prediction = model.predict(input_data)
-
+    
     flower_name = iris.target_names[prediction[0]]
     st.success(f"Predicted Flower: {flower_name.title()}")
-    
 # Show model accuracy
 st.subheader("📊 Machine Learning Model Accuracy")
 
