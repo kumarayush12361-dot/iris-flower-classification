@@ -66,9 +66,15 @@ if st.button("Predict Flower"):
 
     prediction = model.predict(input_data)
 
-    flower_name = iris.target_names[prediction[0]]
-st.success(f"Predicted Flower: {flower_name.title()}")
+if st.button("Predict Flower"):
+    input_data = [[sepal_length, sepal_width,
+                   petal_length, petal_width]]
 
+    prediction = model.predict(input_data)
+
+    flower_name = iris.target_names[prediction[0]]
+    st.success(f"Predicted Flower: {flower_name.title()}")
+    
 # Show model accuracy
 st.subheader("📊 Machine Learning Model Accuracy")
 
